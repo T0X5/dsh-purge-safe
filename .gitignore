@@ -1,5 +1,6 @@
 # 不上传
 node_modules/
+/intel/
 *.tgz
 /intel/
 npm-debug.log*
