@@ -733,6 +733,7 @@ const productTheme = createProductTheme();
 
 		const zh = {
 			nav: "规则设定",
+			"dock.entry": "清洗",
 			"dock.clean": "清洗",
 			"dock.drill": "演练台",
 			"dock.toggle": "dsh-purge-safe",
@@ -1141,6 +1142,7 @@ const productTheme = createProductTheme();
 
 		const en = {
 			nav: "Rules",
+			"dock.entry": "Clean",
 			"dock.clean": "Clean",
 			"dock.drill": "Drill",
 			"dock.toggle": "dsh-purge-safe",
@@ -3616,6 +3618,103 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
   .dshp-pane-head{flex-wrap:wrap;min-height:0;padding:6px 8px}
   .dshp-pane-head .dshp-pane-modes{order:3}
 }
+
+/* ===== 手机窄屏（<=640px）：面板改成整屏页面：顶栏 + 章节栏固定，正文单独滚动 ===== */
+@media (max-width:640px){
+  .dshp-dock.dshp-studio-dock[data-open="1"]{
+    position:fixed!important;
+    inset:0!important;
+    width:auto!important;
+    height:auto!important;
+    max-width:none!important;
+    max-height:none!important;
+    min-width:0!important;
+    min-height:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:var(--ui-canvas,#101820)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .dshp-dock.dshp-studio-dock .dshp-dock-head{
+    flex-wrap:nowrap!important;min-height:52px!important;padding:8px 12px!important;gap:8px!important;
+    border-radius:0!important;
+  }
+  .dshp-dock.dshp-studio-dock .dshp-dock-head>b{font-size:13px!important;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dshp-dock-head .dshp-dock-modes{margin-left:0!important;padding:2px!important;gap:2px!important}
+  .dshp-dock.dshp-studio-dock .dshp-dock-head .dshp-dock-tab{height:32px!important;min-height:32px!important;padding:0 10px!important;font-size:13px!important}
+  .dshp-dock .dshp-theme-control{gap:4px!important;font-size:0!important}
+  .dshp-dock select.dshp-theme-select{width:84px!important;min-height:32px!important;font-size:12px!important;padding:0 6px!important}
+  .dshp-dock-head button{padding:4px 10px!important;font-size:13px!important;min-height:32px!important}
+  .dshp-dock-resize,.dshp-dock-resize-l,.dshp-dock-resize-r,.dshp-dock-resize-b{display:none!important}
+
+  /* 演练台自己撑满、内部滚动，不依赖 body 滚动 */
+  .dshp-dock-body .rt-dock.rt-embedded{height:100%!important;min-height:0!important}
+  /* 一列到底：章节栏固定在上，正文自己滚动，不用整页滚。 */
+  .dshp-dock-body{overflow:hidden!important;border-radius:0!important}
+  .dshp-dock-body .dshp-root{height:100%!important;overflow:hidden!important;padding:0!important}
+  .dshp-studio-root{height:100%!important;overflow:hidden!important}
+  .dshp-studio-root .dshp-studio-layout{
+    display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;
+    grid-template-columns:none!important;
+  }
+  .dshp-studio-root .dshp-studio-nav{
+    flex:0 0 auto;min-height:0!important;padding:8px 10px!important;
+    border-right:0!important;border-bottom:1px solid var(--dshp-dark-line)!important;
+  }
+  .dshp-studio-root .dshp-studio-nav-heading{display:none!important}
+  .dshp-studio-root .dshp-studio-nav-list{
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+    gap:6px!important;padding:0!important;overflow:visible!important;
+  }
+  .dshp-studio-root .dshp-studio-nav-item{
+    flex:1 1 92px!important;width:auto!important;min-width:92px!important;min-height:34px!important;padding:6px 8px!important;
+    border-radius:9px!important;row-gap:0!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+    border:1px solid var(--dshp-dark-line)!important;
+  }
+  .dshp-studio-root .dshp-studio-nav-item[aria-selected=false]{background:transparent!important}
+  .dshp-studio-root .dshp-studio-nav-description{display:none!important}
+  .dshp-studio-root .dshp-studio-nav-label{font-size:12.5px!important;line-height:1.25;white-space:normal;word-break:keep-all}
+  .dshp-studio-root .dshp-studio-nav .dshp-studio-nav-item[aria-selected=true]::before{content:none!important}
+  .dshp-studio-root .dshp-studio-main{
+    flex:1 1 auto;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  }
+
+  .dshp-studio-purgify-host,.dshp-studio-main>.dshp-studio-chapter{padding:12px!important;min-height:0!important}
+  .dshp-studio-root .dshp-clean-heading{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;margin-bottom:12px!important}
+  .dshp-clean-version{flex-wrap:wrap!important;gap:8px!important}
+  .dshp-studio-root .dshp-title{font-size:20px!important}
+  .dshp-studio-root .dshp-clean-grid{grid-template-columns:minmax(0,1fr)!important}
+  .dshp-clean-patches,.dshp-clean-prompt,.dshp-clean-servers{grid-column:1!important;grid-row:auto!important}
+  .dshp-clean-servers{display:block!important}
+  .dshp-clean-overview .dshp-metrics{grid-template-columns:minmax(0,1fr)!important}
+  .dshp-studio-root .dshp-clean-overview .dshp-metric>b{font-size:18px!important}
+  .dshp-studio-root .dshp-clean-card{padding:12px!important;margin-bottom:12px}
+  .dshp-clean-card .dshp-row{flex-wrap:wrap}
+  .dshp-studio-root .dshp-btn{min-height:38px}
+}
+
+@media (max-width:480px){
+  .dshp-dock.dshp-studio-dock .dshp-dock-head>b{display:none!important}
+
+
+@media (max-width:640px){
+
+  /* 输入框下方那一行的入口（替代顶部标签栏里的胶囊） */
+  .dshp-composer-entry{
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;
+    height:28px;padding:0 10px;border-radius:999px;flex:none;
+    border:1px solid color-mix(in srgb,currentColor 20%,transparent);
+    background:color-mix(in srgb,currentColor 6%,transparent);
+    color:inherit;font:inherit;font-size:12px;line-height:1;white-space:nowrap;cursor:pointer;
+    max-width:44vw;overflow:hidden;text-overflow:ellipsis;
+  }
+  .dshp-composer-entry:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
+  .dshp-composer-entry:active{transform:scale(.98)}
+}
 `;
 
 		function formatSize(bytes) {
@@ -4318,7 +4417,7 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
 							h("p", { className: "dshp-clean-description" }, t("clean.description")),
 						),
 						h("div", { className: "dshp-clean-version" },
-							h("span", { className: "dshp-pill" }, t("surface." + hostSurface)),
+							h("span", { className: "dshp-pill" }, t("surface." + (hostSurface || "web"))),
 							h("div", { className: "dshp-now" },
 								h("span", { className: "dshp-now-label" }, t("channel.local")),
 								h("b", { className: "dshp-now-ver" }, localVer ? "v" + localVer : "—"),
@@ -23627,6 +23726,45 @@ const productTheme = createProductTheme();
 			return true;
 		}
 
+		/** 手机窄屏：入口胶囊不进顶部标签栏，浮在输入框上方。 */
+		function isNarrowViewport() {
+			try {
+				return !!(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:640px)").matches);
+			} catch { return false; }
+		}
+
+		function useIsNarrow() {
+			const [narrow, setNarrow] = useState(() => isNarrowViewport());
+			useEffect(() => {
+				let mq = null;
+				try { mq = window.matchMedia("(max-width:640px)"); } catch { return undefined; }
+				const on = () => setNarrow(!!mq.matches);
+				on();
+				if (mq.addEventListener) mq.addEventListener("change", on);
+				else if (mq.addListener) mq.addListener(on);
+				return () => {
+					if (mq.removeEventListener) mq.removeEventListener("change", on);
+					else if (mq.removeListener) mq.removeListener(on);
+				};
+			}, []);
+			return narrow;
+		}
+
+		/** 输入框下方那一行（「专家」所在）里的入口，只在窄屏出现。 */
+		function ComposerEntry() {
+			const t = useT();
+			const narrow = useIsNarrow();
+			if (!narrow) return null;
+			const label = t("dock.entry");
+			const text = label && label !== "dock.entry" ? label : "清洗";
+			return h("button", {
+				type: "button",
+				className: "dshp-composer-entry",
+				onClick: openNativeChipEntry,
+				title: t("dock.toggle"),
+			}, text);
+		}
+
 		function placeAfter(anchor, el) {
 			if (!el) return false;
 			if (!anchor || !anchor.parentNode) {
@@ -23980,6 +24118,12 @@ const productTheme = createProductTheme();
 						setHost((prev) => (prev === el ? prev : el));
 						return;
 					}
+					if (isNarrowViewport()) {
+						/* 窄屏走输入框左侧的原生槽位（ComposerEntry），不再往标签栏里塞。 */
+						if (el && el.parentNode) el.parentNode.removeChild(el);
+						setHost((prev) => (prev ? null : prev));
+						return;
+					}
 					const row = findConversationTabRow();
 					if (!row) {
 						setHost((prev) => (prev ? null : prev));
@@ -23988,9 +24132,9 @@ const productTheme = createProductTheme();
 					}
 					if (!el) {
 						el = document.createElement("div");
-						el.className = className;
 						el.setAttribute("data-testid", testId);
 					}
+					if (el.className !== className) el.className = className;
 					placeInConversationRow(el);
 					setHost((prev) => (prev === el ? prev : el));
 				};
@@ -24416,6 +24560,16 @@ const productTheme = createProductTheme();
 			ctx.effect(() => ctx.locale.register(NS, { zh, en }), "dsh-purge-safe: dictionaries");
 			const t = ctx.locale.bind(NS);
 			translate = t;
+			/* 窄屏入口：输入框左侧那一组（「专家」所在）。桌面端不渲染，仍用标签栏胶囊。 */
+			try {
+				ctx.slots.inject("conversation.input.left", () => ctx.slots.register({
+					name: "conversation.input.left",
+					id: "dsh-purge-safe-entry",
+					order: 5,
+				}, () => h(ComposerEntry, null)));
+			} catch (e) {
+				try { console.warn("[dsh-purge-safe] composer entry skipped:", e); } catch { /* ignore */ }
+			}
 			ctx.slots.inject("shell.overlay", () => ctx.slots.register({
 				name: "shell.overlay",
 				id: "dsh-purge-safe-dock",
