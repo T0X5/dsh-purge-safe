@@ -3718,6 +3718,12 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
   }
   .dshp-composer-entry:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
   .dshp-composer-entry:active{transform:scale(.98)}
+
+  /* 提示词增强（鸢码酱）跟「清洗」并列，手机端收成纯图标，通知条不上屏 */
+  .dshp-pe-wrap{max-width:none}
+  .dshp-pe{width:28px;height:28px;border-radius:999px}
+  .dshp-pe svg{width:20px;height:20px}
+  .dshp-pe-note{display:none}
 }
 
 /* ===== 手机窄屏：分栏面板（演练台/任务/会话地图/清洗）改成整屏页面 ===== */
@@ -25008,11 +25014,11 @@ const productTheme = createProductTheme();
 					t: ctx.locale.bind(NS),
 				}),
 			}, RewindSafe));
-			/* __DSH_PE_SLOT__ 提示词增强：order 30，排在撤销（20）后面 */
-			ctx.slots.inject("conversation.input.right", () => ctx.slots.register({
-				name: "conversation.input.right",
+			/* __DSH_PE_SLOT__ 提示词增强：挪到输入栏左侧，紧跟「清洗」入口（order 5）后面 */
+			ctx.slots.inject("conversation.input.left", () => ctx.slots.register({
+				name: "conversation.input.left",
 				id: "dsh-purge-safe-prompt-enhance",
-				order: 30,
+				order: 6,
 				inject: (sessionId) => ({
 					sessionId,
 					t: ctx.locale.bind(NS),
