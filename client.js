@@ -5943,7 +5943,7 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 .dshp-pe-wrap{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:172px}
 .dshp-pe{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary,currentColor);cursor:pointer;flex:0 0 auto}
 .dshp-pe:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12))}
-.dshp-pe:disabled{opacity:.4;cursor:default}
+.dshp-pe:disabled{opacity:.55;cursor:default}
 .dshp-pe svg{display:block;width:22px;height:22px;color:var(--dsw-alias-label-primary,currentColor)}
 .dshp-pe[data-state="busy"] svg{animation:dshp-pe-pulse 1.1s ease-in-out infinite}
 .dshp-pe[data-state="busy"]{cursor:progress}
@@ -6094,17 +6094,8 @@ html.dark .ym-icon,
 			const draft = peDraft(sessionId, inputActions);
 			const busy = state === "busy";
 			const hasDraft = Boolean(draft.trim());
-			const visible = hasDraft || busy || state === "undo" || state === "error";
-
-			useEffect(() => {
-				if (!visible && state !== "idle") {
-					setState("idle");
-					setRestore(null);
-					setNote("");
-				}
-			}, [visible, state]);
-
-			if (!visible) return null;
+			/* 常驻显示：入口固定在输入栏「清洗」旁边，没草稿时置灰而不是消失。
+			   上游原本是「有草稿才出现」，放到 left 组之后会显得时有时无，这里改成恒在。 */
 
 			const run = async () => {
 				if (!sessionId) return;
