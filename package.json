@@ -59,7 +59,9 @@
   ],
   "scripts": {
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
-    "build:client": "node scripts/build-client.mjs"
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node test/redteam-core.mjs",
+    "test": "node test/redteam-core.mjs"
   },
   "license": "Apache-2.0",
   "keywords": [
