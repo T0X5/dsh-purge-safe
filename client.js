@@ -3719,6 +3719,123 @@ body:not([data-ds-dark-theme]) .dshp-auth-ops button.primary{background:var(--ds
   .dshp-composer-entry:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
   .dshp-composer-entry:active{transform:scale(.98)}
 }
+
+/* ===== 手机窄屏：分栏面板（演练台/任务/会话地图/清洗）改成整屏页面 ===== */
+@media (max-width:640px){
+  .dshp-dock.dshp-pane{
+    position:fixed!important;
+    inset:0!important;
+    width:auto!important;height:auto!important;
+    max-width:none!important;max-height:none!important;
+    min-width:0!important;min-height:0!important;
+    border:0!important;border-radius:0!important;
+    box-shadow:none!important;
+    z-index:10060;
+  }
+
+  /* 顶栏：一行放下「名字 + 主题 + 关闭」；形态切换（浮动/停靠）在全屏下没有意义，收起。 */
+  .dshp-dock.dshp-pane .dshp-pane-head{
+    flex-wrap:nowrap!important;min-height:48px!important;padding:6px 10px!important;gap:6px!important;
+  }
+  .dshp-dock.dshp-pane .dshp-pane-head b{font-size:13px!important;white-space:nowrap}
+  .dshp-dock.dshp-pane .dshp-pane-sub{
+    flex:1 1 0!important;min-width:0!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important;
+  }
+  .dshp-dock.dshp-pane .dshp-pane-modes{display:none!important}
+  .dshp-dock.dshp-pane .dshp-pane-tools{margin-left:auto;gap:6px!important}
+  .dshp-dock.dshp-pane .dshp-pane-tools button{
+    padding:0 9px!important;min-height:30px!important;font-size:12px!important;
+  }
+  .dshp-dock.dshp-pane .dshp-theme-select{
+    width:80px!important;min-height:30px!important;font-size:12px!important;padding:0 4px!important;
+  }
+
+  .dshp-dock.dshp-pane .dshp-pane-tabs{
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;padding:4px 8px 0!important;
+  }
+  .dshp-dock.dshp-pane .dshp-pane-tab{flex:0 0 auto!important;white-space:nowrap!important;padding:7px 10px!important}
+
+  /* 正文：整块自己滚，内部各段不再各自分配高度。 */
+  .dshp-dock.dshp-pane .dshp-pane-body{
+    flex:1 1 auto!important;min-height:0!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .dshp-dock.dshp-pane .dshp-pane-resize{display:none!important}
+
+  /* 演练台：网格改成一条竖排文档流（导航条 → 项目行 → 子页签 → 正文 → 页脚）。 */
+  .dshp-dock.dshp-pane .dshp-pane-body .rt-dock.rt-embedded{
+    display:flex!important;flex-direction:column!important;
+    grid-template-columns:none!important;grid-template-rows:none!important;
+    height:auto!important;min-height:100%!important;overflow:visible!important;
+  }
+  .dshp-dock.dshp-pane .rt-embedded>.rt-chrome{display:contents!important}
+  .dshp-dock.dshp-pane .rt-embedded>.rt-chrome>.rt-nav{
+    grid-column:auto!important;grid-row:auto!important;display:block!important;
+    flex:0 0 auto;min-width:0;overflow:visible!important;
+    padding:8px 10px!important;border-right:0!important;
+    border-bottom:1px solid var(--rt-border)!important;
+  }
+  .dshp-dock.dshp-pane .rt-nav::before,
+  .dshp-dock.dshp-pane .rt-nav .rt-nav-bottom,
+  .dshp-dock.dshp-pane .rt-nav .rt-workspace-brand,
+  .dshp-dock.dshp-pane .rt-nav .rt-nav-section{display:none!important}
+  .dshp-dock.dshp-pane .rt-nav .rt-project-card{
+    width:auto!important;max-width:none!important;margin:0 0 8px!important;padding:5px 8px!important;
+  }
+  .dshp-dock.dshp-pane .rt-nav .rt-nav-groups{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    gap:6px!important;width:auto!important;min-width:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;
+    padding-bottom:2px;
+  }
+  .dshp-dock.dshp-pane .rt-nav .rt-tab-group{
+    flex:0 0 auto!important;min-height:34px!important;padding:6px 10px!important;
+    justify-content:center!important;white-space:nowrap!important;gap:6px!important;
+  }
+  .dshp-dock.dshp-pane .rt-nav .rt-nav-symbol{display:none!important}
+  .dshp-dock.dshp-pane .rt-nav .rt-tab-group[data-group=resources]::after{display:none!important}
+
+  .dshp-dock.dshp-pane .rt-embedded>.rt-chrome>.rt-cmd{
+    grid-column:auto!important;grid-row:auto!important;
+    flex:0 0 auto;justify-content:flex-start!important;flex-wrap:wrap!important;
+    padding:8px 12px!important;gap:6px!important;
+  }
+  .dshp-dock.dshp-pane .rt-cmd::before{display:none!important}
+  .dshp-dock.dshp-pane .rt-breadcrumb{
+    flex:1 1 100%!important;max-width:none!important;min-width:0!important;
+    font-size:12px!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  }
+  .dshp-dock.dshp-pane .rt-breadcrumb-project{max-width:none!important}
+  .dshp-dock.dshp-pane .rt-cmd .rt-eng-select{flex:1 1 132px!important;max-width:none!important;min-width:0!important}
+  .dshp-dock.dshp-pane .rt-cmd .rt-spacer{display:none!important}
+
+  .dshp-dock.dshp-pane .rt-embedded>.rt-subnav{
+    grid-column:auto!important;grid-row:auto!important;flex:0 0 auto;
+    flex-wrap:wrap!important;padding:6px 12px!important;overflow:visible!important;
+  }
+
+  /* 正文：不设固定高，交给外层整页滚动。 */
+  .dshp-dock.dshp-pane .rt-embedded>.rt-body{
+    grid-column:auto!important;grid-row:auto!important;flex:1 1 auto;
+    display:block!important;overflow:visible!important;min-height:0!important;
+  }
+  .dshp-dock.dshp-pane .rt-body>*{height:auto!important;max-height:none!important;overflow:visible!important}
+  .dshp-dock.dshp-pane .rt-workspace-pagehead{padding:14px 14px 8px!important}
+  .dshp-dock.dshp-pane .rt-workspace-pagehead h1{font-size:22px}
+  .dshp-dock.dshp-pane .rt-page-content{padding:0 14px 16px!important;overflow:visible!important}
+  .dshp-dock.dshp-pane .rt-ov-scroll{padding:0 14px 16px!important;overflow:visible!important}
+  .dshp-dock.dshp-pane .rt-pane,.dshp-dock.dshp-pane .rt-toolbar{padding:12px 14px!important}
+
+  .dshp-dock.dshp-pane .rt-embedded>.rt-foot{
+    grid-column:auto!important;grid-row:auto!important;flex:0 0 auto;
+    flex-wrap:wrap!important;padding:8px 12px!important;
+  }
+}
+
 `;
 
 		function formatSize(bytes) {
